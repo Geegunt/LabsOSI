@@ -1,0 +1,130 @@
+10699 execve("./parent", ["./parent"], 0xffffe67f5ca8 /* 3 vars */) = 0
+10699 brk(NULL)                         = 0xaaab0a9c8000
+10699 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffff8827a000
+10699 faccessat(AT_FDCWD, "/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory)
+10699 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+10699 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=7307, ...}, AT_EMPTY_PATH) = 0
+10699 mmap(NULL, 7307, PROT_READ, MAP_PRIVATE, 3, 0) = 0xffff88278000
+10699 close(3)                          = 0
+10699 openat(AT_FDCWD, "/lib/aarch64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+10699 read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0000y\2\0\0\0\0\0"..., 832) = 832
+10699 newfstatat(3, "", {st_mode=S_IFREG|0755, st_size=1651408, ...}, AT_EMPTY_PATH) = 0
+10699 mmap(NULL, 1826912, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffff88082000
+10699 mmap(0xffff88090000, 1761376, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0) = 0xffff88090000
+10699 munmap(0xffff88082000, 57344)     = 0
+10699 munmap(0xffff8823f000, 4192)      = 0
+10699 mprotect(0xffff8821c000, 65536, PROT_NONE) = 0
+10699 mmap(0xffff8822c000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x18c000) = 0xffff8822c000
+10699 mmap(0xffff88232000, 49248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0xffff88232000
+10699 close(3)                          = 0
+10699 set_tid_address(0xffff8827b050)   = 10699
+10699 set_robust_list(0xffff8827b060, 24) = 0
+10699 rseq(0xffff8827b6a0, 0x20, 0, 0xd428bc00) = 0
+10699 mprotect(0xffff8822c000, 16384, PROT_READ) = 0
+10699 mprotect(0xaaaae2bef000, 4096, PROT_READ) = 0
+10699 mprotect(0xffff8827f000, 8192, PROT_READ) = 0
+10699 prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+10699 munmap(0xffff88278000, 7307)      = 0
+10699 rt_sigaction(SIGPIPE, {sa_handler=SIG_IGN, sa_mask=[], sa_flags=SA_INTERRUPT|SA_NODEFER|SA_RESETHAND|0xffffffff00000000}, {sa_handler=SIG_DFL, sa_mask=[], sa_flags=0}, 8) = 0
+10699 newfstatat(1, "", {st_mode=S_IFIFO|0600, st_size=0, ...}, AT_EMPTY_PATH) = 0
+10699 getrandom("\x70\x09\xa6\x3e\xcf\xea\x79\x03", 8, GRND_NONBLOCK) = 8
+10699 brk(NULL)                         = 0xaaab0a9c8000
+10699 brk(0xaaab0a9e9000)               = 0xaaab0a9e9000
+10699 newfstatat(0, "", {st_mode=S_IFIFO|0600, st_size=0, ...}, AT_EMPTY_PATH) = 0
+10699 read(0, "results.txt\n20 2\n10 0\n99 3\n", 4096) = 27
+10699 pipe2([3, 4], 0)                  = 0
+10699 pipe2([5, 6], 0)                  = 0
+10699 clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0xffff8827b050) = 10700
+10700 set_robust_list(0xffff8827b060, 24 <unfinished ...>
+10699 getpid( <unfinished ...>
+10700 <... set_robust_list resumed>)    = 0
+10699 <... getpid resumed>)             = 10699
+10700 dup3(3, 0, 0 <unfinished ...>
+10699 close(3 <unfinished ...>
+10700 <... dup3 resumed>)               = 0
+10699 <... close resumed>)              = 0
+10700 dup3(6, 1, 0 <unfinished ...>
+10699 close(6 <unfinished ...>
+10700 <... dup3 resumed>)               = 1
+10699 <... close resumed>)              = 0
+10700 close(3 <unfinished ...>
+10699 read(5,  <unfinished ...>
+10700 <... close resumed>)              = 0
+10700 close(5)                          = 0
+10700 close(4)                          = 0
+10700 close(6)                          = 0
+10700 execve("./child", ["child", "results.txt"], 0xffffd81b53e8 /* 3 vars */) = 0
+10700 brk(NULL)                         = 0xaaaac1659000
+10700 mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffffa6187000
+10700 faccessat(AT_FDCWD, "/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory)
+10700 openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+10700 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=7307, ...}, AT_EMPTY_PATH) = 0
+10700 mmap(NULL, 7307, PROT_READ, MAP_PRIVATE, 3, 0) = 0xffffa6185000
+10700 close(3)                          = 0
+10700 openat(AT_FDCWD, "/lib/aarch64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+10700 read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0000y\2\0\0\0\0\0"..., 832) = 832
+10700 newfstatat(3, "", {st_mode=S_IFREG|0755, st_size=1651408, ...}, AT_EMPTY_PATH) = 0
+10700 mmap(NULL, 1826912, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffffa5f8f000
+10700 mmap(0xffffa5f90000, 1761376, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0) = 0xffffa5f90000
+10700 munmap(0xffffa5f8f000, 4096)      = 0
+10700 munmap(0xffffa613f000, 57440)     = 0
+10700 mprotect(0xffffa611c000, 65536, PROT_NONE) = 0
+10700 mmap(0xffffa612c000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x18c000) = 0xffffa612c000
+10700 mmap(0xffffa6132000, 49248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0xffffa6132000
+10700 close(3)                          = 0
+10700 set_tid_address(0xffffa6188050)   = 10700
+10700 set_robust_list(0xffffa6188060, 24) = 0
+10700 rseq(0xffffa61886a0, 0x20, 0, 0xd428bc00) = 0
+10700 mprotect(0xffffa612c000, 16384, PROT_READ) = 0
+10700 mprotect(0xaaaaabccf000, 4096, PROT_READ) = 0
+10700 mprotect(0xffffa618c000, 8192, PROT_READ) = 0
+10700 prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+10700 munmap(0xffffa6185000, 7307)      = 0
+10700 getpid()                          = 10700
+10700 getppid()                         = 10699
+10700 write(2, "\320\240\320\265\320\261\321\221\320\275\320\276\320\272 PID=10700, \321\200\320\276\320\264"..., 53) = 53
+10700 getrandom("\x0c\x70\x64\x47\x6f\xa6\x5c\x05", 8, GRND_NONBLOCK) = 8
+10700 brk(NULL)                         = 0xaaaac1659000
+10700 brk(0xaaaac167a000)               = 0xaaaac167a000
+10700 openat(AT_FDCWD, "results.txt", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 3
+10700 write(1, "\0", 1)                 = 1
+10699 <... read resumed>"\0", 1)        = 1
+10700 newfstatat(0, "",  <unfinished ...>
+10699 write(4, "20 2\n", 5 <unfinished ...>
+10700 <... newfstatat resumed>{st_mode=S_IFIFO|0600, st_size=0, ...}, AT_EMPTY_PATH) = 0
+10699 <... write resumed>)              = 5
+10700 read(0,  <unfinished ...>
+10699 read(5,  <unfinished ...>
+10700 <... read resumed>"20 2\n", 4096) = 5
+10700 newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=0, ...}, AT_EMPTY_PATH) = 0
+10700 write(3, "10\n", 3)               = 3
+10700 write(1, "\0", 1 <unfinished ...>
+10699 <... read resumed>"\0", 1)        = 1
+10700 <... write resumed>)              = 1
+10699 write(4, "10 0\n", 5 <unfinished ...>
+10700 read(0,  <unfinished ...>
+10699 <... write resumed>)              = 5
+10700 <... read resumed>"10 0\n", 4096) = 5
+10699 read(5,  <unfinished ...>
+10700 write(2, "\320\224\320\265\320\273\320\265\320\275\320\270\320\265 \320\275\320\260 \320\275\320\276\320\273\321\214\n", 29) = 29
+10700 close(3)                          = 0
+10700 write(1, "\2", 1 <unfinished ...>
+10699 <... read resumed>"\2", 1)        = 1
+10700 <... write resumed>)              = 1
+10699 close(5 <unfinished ...>
+10700 close(0 <unfinished ...>
+10699 <... close resumed>)              = 0
+10700 <... close resumed>)              = 0
+10699 close(4 <unfinished ...>
+10700 close(1 <unfinished ...>
+10699 <... close resumed>)              = 0
+10700 <... close resumed>)              = 0
+10699 wait4(10700,  <unfinished ...>
+10700 exit_group(2)                     = ?
+10700 +++ exited with 2 +++
+10699 <... wait4 resumed>[{WIFEXITED(s) && WEXITSTATUS(s) == 2}], 0, NULL) = 10700
+10699 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=10700, si_uid=0, si_status=2, si_utime=0, si_stime=0} ---
+10699 write(1, "\320\222\320\262\320\265\320\264\320\270\321\202\320\265 \320\270\320\274\321\217 \320\262\321\213\321\205\320\276\320\264"..., 106) = 106
+10699 lseek(0, -5, SEEK_CUR)            = -1 ESPIPE (Illegal seek)
+10699 exit_group(2)                     = ?
+10699 +++ exited with 2 +++

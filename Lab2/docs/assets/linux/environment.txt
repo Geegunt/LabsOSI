@@ -1,0 +1,4 @@
+Linux 6.11.11-linuxkit aarch64
+12.15
+gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+strace -- version 6.1
