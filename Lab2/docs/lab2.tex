@@ -1,0 +1,89 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}
+\usepackage[russian]{babel}
+\usepackage{fvextra}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\fvset{fontsize=\scriptsize,breaklines=true,breakanywhere=true,tabsize=4}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries #1}\par\nobreak\smallskip}
+\newcommand{\subhead}[1]{\par\smallskip{\bfseries #1}\par\nobreak\smallskip}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\bfseries МИНИСТЕРСТВО НАУКИ И ВЫСШЕГО ОБРАЗОВАНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ}\par
+Федеральное государственное автономное образовательное учреждение высшего образования\par
+{\bfseries «Московский авиационный институт (национальный исследовательский университет)»}\par
+\vspace{30mm}
+{\Large\bfseries ОТЧЁТ ПО ЛАБОРАТОРНОЙ РАБОТЕ}\par
+{\Large\bfseries № 2}\par
+\vspace{10mm}
+{\bfseries Дисциплина:}\par
+Операционные системы и архитектура компьютера\par
+\vspace{6mm}
+{\bfseries Тема:}\par
+Процессы и неименованные каналы\par
+Вариант 4
+\end{center}
+\vspace{20mm}
+\begin{flushright}
+{\bfseries Выполнил:}\par
+студент группы М8О-202БВ-25\par
+Григорьев Глеб Алексеевич\par
+\vspace{7mm}
+{\bfseries Проверил:}\par
+Ассистент Центра ТОП-ИТ\par
+Сысоев М. А.
+\end{flushright}
+\vfill
+\begin{center}Москва, 2026 г.\end{center}
+\newpage
+\head{1 Цель работы}
+Реализовать на Си обмен между родительским и дочерним процессами через два неименованных канала. Дочерний процесс последовательно делит числа типа float, записывает результаты в файл и останавливает работу при нулевом делителе.
+
+\head{2 Архитектура решения}
+parent читает имя файла и команды. После создания двух pipe он вызывает fork; ребёнок перенаправляет stdin/stdout через dup2 и запускает отдельную программу child через execl. Первый канал передаёт строки, второй — числовые коды по одному байту: OK (0), ERROR (1), DIVISION\_BY\_ZERO (2). Готовность после открытия файла и успешная обработка строки обозначаются OK. Каналы названы to\_child и to\_parent. После каждой строки родитель ждёт ответ. PID родителя выводится в stdout, PID ребёнка — в stderr: его stdout занят каналом ответов.
+
+parent.c отвечает за ввод, запуск и waitpid; child.c — за деление и файл; ipc.c/ipc.h — за обмен и закрытие каналов. Чтение имени, обмен и завершение выделены в небольшие функции с обычным return. Программы написаны на C, сборка выполняется Makefile.
+
+\head{3 Ключевые фрагменты кода}
+\subhead{Перенаправление потоков и запуск child}
+\VerbatimInput[firstline=107,lastline=117]{../parent.c}
+
+\subhead{Проверка числа и нулевого делителя}
+\VerbatimInput[firstline=20,lastline=35]{../child.c}
+
+write\_all повторяет частичную запись и обработку EINTR. SIGPIPE игнорируется, поэтому обрыв канала обрабатывается как ошибка. Закрытие pipe перед waitpid позволяет ребёнку получить EOF. Все дескрипторы закрываются, буферы освобождаются; родитель дожидается дочернего процесса.
+
+\newpage
+\head{4 Результаты проверки в Linux}
+Проверка выполнена 3 декабря 2026 года в Debian 12, Linux aarch64, GCC 12.2, strace 6.1. Сборка с -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror завершилась без предупреждений. Запуск из корня репозитория:
+\begin{Verbatim}
+make -C Lab2
+cd Lab2
+./parent
+\end{Verbatim}
+
+\subhead{Обычный запуск}
+Входной файл содержит имя результата и строки «100 2 5», «7.5 2.5», «0 2». Результат:
+\VerbatimInput{assets/linux/normal-results.txt}
+Фактический журнал с PID:
+\VerbatimInput{assets/linux/normal.log}
+
+\subhead{Остановка по нулевому делителю}
+На вход поданы «20 2», «10 0», «99 3». В выходном файле осталось только 10; команда «99 3» не выполнена. Код завершения родителя равен 2.
+\VerbatimInput{assets/linux/zero.log}
+
+\subhead{Системные вызовы}
+\begin{Verbatim}
+strace -f -o normal.strace ./parent < normal.in
+\end{Verbatim}
+В сохранённых normal.strace и zero.strace видны создание pipe2, clone, перенаправление dup3, execve программы child, обмен read/write, завершение процессов и wait4. Это Linux-представление используемых POSIX-вызовов pipe, fork, dup2, execl и waitpid. Полные входы, результаты, коды завершения и трассировки находятся в docs/assets/linux.
+
+\head{5 Выводы}
+Реализованы два процесса на C с синхронным обменом через каналы. Нулевой делитель приводит к остановке обоих процессов; ошибочный ввод и сбои файлов или IPC завершаются с диагностикой. Проверки в Linux подтвердили вычисления, освобождение ресурсов и отсутствие зависаний и дочерних процессов после завершения родителя.
+\end{document}
