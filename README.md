@@ -27,7 +27,7 @@ docker run --rm -it -v "$PWD:/workspace" labsosi
 ### Лабораторная 2
 
 ```sh
-cd /workspace/Lab2
+cd /workspace/Lab2/src
 make -B
 ./parent
 ```

@@ -9,7 +9,6 @@ parent: parent.c ipc.c ipc.h
 child: child.c ipc.c ipc.h
 	$(CC) $(CPPFLAGS) $(CFLAGS) child.c ipc.c -o $@
 pdf:
-	mkdir -p output/pdf
-	cd docs && tectonic -o ../output/pdf lab2.tex
+	cd ../report && tectonic lab2.tex
 clean:
 	rm -f parent child

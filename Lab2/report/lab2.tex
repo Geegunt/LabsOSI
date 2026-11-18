@@ -52,10 +52,10 @@ parent.c отвечает за ввод, запуск и waitpid; child.c — з
 
 \head{3 Ключевые фрагменты кода}
 \subhead{Перенаправление потоков и запуск child}
-\VerbatimInput[firstline=107,lastline=117]{../parent.c}
+\VerbatimInput[firstline=107,lastline=117]{../src/parent.c}
 
 \subhead{Проверка числа и нулевого делителя}
-\VerbatimInput[firstline=20,lastline=35]{../child.c}
+\VerbatimInput[firstline=20,lastline=35]{../src/child.c}
 
 write\_all повторяет частичную запись и обработку EINTR. SIGPIPE игнорируется, поэтому обрыв канала обрабатывается как ошибка. Закрытие pipe перед waitpid позволяет ребёнку получить EOF. Все дескрипторы закрываются, буферы освобождаются; родитель дожидается дочернего процесса.
 
@@ -63,8 +63,8 @@ write\_all повторяет частичную запись и обработ�
 \head{4 Результаты проверки в Linux}
 Проверка выполнена 3 декабря 2026 года в Debian 12, Linux aarch64, GCC 12.2, strace 6.1. Сборка с -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror завершилась без предупреждений. Запуск из корня репозитория:
 \begin{Verbatim}
-make -C Lab2
-cd Lab2
+make -C Lab2/src
+cd Lab2/src
 ./parent
 \end{Verbatim}
 
@@ -82,7 +82,7 @@ cd Lab2
 \begin{Verbatim}
 strace -f -o normal.strace ./parent < normal.in
 \end{Verbatim}
-В сохранённых normal.strace и zero.strace видны создание pipe2, clone, перенаправление dup3, execve программы child, обмен read/write, завершение процессов и wait4. Это Linux-представление используемых POSIX-вызовов pipe, fork, dup2, execl и waitpid. Полные входы, результаты, коды завершения и трассировки находятся в docs/assets/linux.
+В сохранённых normal.strace и zero.strace видны создание pipe2, clone, перенаправление dup3, execve программы child, обмен read/write, завершение процессов и wait4. Это Linux-представление используемых POSIX-вызовов pipe, fork, dup2, execl и waitpid. Полные входы, результаты, коды завершения и трассировки находятся в report/assets/linux.
 
 \head{5 Выводы}
 Реализованы два процесса на C с синхронным обменом через каналы. Нулевой делитель приводит к остановке обоих процессов; ошибочный ввод и сбои файлов или IPC завершаются с диагностикой. Проверки в Linux подтвердили вычисления, освобождение ресурсов и отсутствие зависаний и дочерних процессов после завершения родителя.
