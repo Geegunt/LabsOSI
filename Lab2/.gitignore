@@ -1,0 +1,10 @@
+/parent
+/child
+/results.txt
+/tmp/
+*.aux
+*.log
+!docs/assets/*.log
+*.out
+__pycache__/
+*.dSYM/

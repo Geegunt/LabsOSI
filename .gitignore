@@ -6,7 +6,6 @@ __pycache__/
 /Lab2/src/parent
 /Lab2/src/child
 /Lab2/report/tmp/
-/Lab2/report/linux-check.log
 /Lab2/report/*.aux
 /Lab2/report/*.log
 /Lab2/report/*.toc
