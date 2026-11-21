@@ -1,0 +1,6 @@
+/src/lab3
+/src/experiment
+/report/tmp/
+/report/*.log
+/report/*.aux
+/report/*.out

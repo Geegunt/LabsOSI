@@ -1,0 +1,6 @@
+  PID   TID NLWP STAT COMMAND
+ 7527  7527    5 Rl   lab3
+ 7527  9505    5 Rl   lab3
+ 7527  9506    5 Rl   lab3
+ 7527  9507    5 Rl   lab3
+ 7527  9508    5 Rl   lab3

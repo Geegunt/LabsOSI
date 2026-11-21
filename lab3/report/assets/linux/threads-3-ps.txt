@@ -1,0 +1,4 @@
+  PID   TID NLWP STAT COMMAND
+ 3797  3797    3 Rl   lab3
+ 3797  5801    3 Rl   lab3
+ 3797  5802    3 Rl   lab3
