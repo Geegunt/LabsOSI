@@ -1,0 +1,153 @@
+1257  execve("./parent", ["./parent"], 0xffffc8fcc068 /* 3 vars */) = 0
+1257  brk(NULL)                         = 0xaaaad72a0000
+1257  mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffffb2ab3000
+1257  faccessat(AT_FDCWD, "/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory)
+1257  openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+1257  newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=7307, ...}, AT_EMPTY_PATH) = 0
+1257  mmap(NULL, 7307, PROT_READ, MAP_PRIVATE, 3, 0) = 0xffffb2ab1000
+1257  close(3)                          = 0
+1257  openat(AT_FDCWD, "/lib/aarch64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+1257  read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0000y\2\0\0\0\0\0"..., 832) = 832
+1257  newfstatat(3, "", {st_mode=S_IFREG|0755, st_size=1651408, ...}, AT_EMPTY_PATH) = 0
+1257  mmap(NULL, 1826912, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffffb28bb000
+1257  mmap(0xffffb28c0000, 1761376, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0) = 0xffffb28c0000
+1257  munmap(0xffffb28bb000, 20480)     = 0
+1257  munmap(0xffffb2a6f000, 41056)     = 0
+1257  mprotect(0xffffb2a4c000, 65536, PROT_NONE) = 0
+1257  mmap(0xffffb2a5c000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x18c000) = 0xffffb2a5c000
+1257  mmap(0xffffb2a62000, 49248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0xffffb2a62000
+1257  close(3)                          = 0
+1257  set_tid_address(0xffffb2ab4070)   = 1257
+1257  set_robust_list(0xffffb2ab4080, 24) = 0
+1257  rseq(0xffffb2ab46c0, 0x20, 0, 0xd428bc00) = 0
+1257  mprotect(0xffffb2a5c000, 16384, PROT_READ) = 0
+1257  mprotect(0xaaaad46ef000, 4096, PROT_READ) = 0
+1257  mprotect(0xffffb2ab8000, 8192, PROT_READ) = 0
+1257  prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+1257  munmap(0xffffb2ab1000, 7307)      = 0
+1257  rt_sigprocmask(SIG_BLOCK, [USR1 USR2 CHLD], NULL, 8) = 0
+1257  newfstatat(1, "", {st_mode=S_IFIFO|0600, st_size=0, ...}, AT_EMPTY_PATH) = 0
+1257  getrandom("\x72\x6d\xab\x7f\x81\x45\xd9\x00", 8, GRND_NONBLOCK) = 8
+1257  brk(NULL)                         = 0xaaaad72a0000
+1257  brk(0xaaaad72c1000)               = 0xaaaad72c1000
+1257  newfstatat(0, "", {st_mode=S_IFIFO|0600, st_size=0, ...}, AT_EMPTY_PATH) = 0
+1257  read(0, "results.txt\n20 2\n10 0\n99 3\n", 4096) = 27
+1257  openat(AT_FDCWD, "/tmp/lab4-YTTRMY", O_RDWR|O_CREAT|O_EXCL, 0600) = 3
+1257  unlinkat(AT_FDCWD, "/tmp/lab4-YTTRMY", 0) = 0
+1257  ftruncate(3, 8)                   = 0
+1257  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=8, ...}, AT_EMPTY_PATH) = 0
+1257  mmap(NULL, 8, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffb2ab2000
+1257  munmap(0xffffb2ab2000, 8)         = 0
+1257  clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0xffffb2ab4070) = 1258
+1257  getpid( <unfinished ...>
+1258  set_robust_list(0xffffb2ab4080, 24 <unfinished ...>
+1257  <... getpid resumed>)             = 1257
+1258  <... set_robust_list resumed>)    = 0
+1257  rt_sigtimedwait([USR2 CHLD],  <unfinished ...>
+1258  execve("./child", ["child", "3", "results.txt"], 0xffffebd1dfb8 /* 3 vars */) = 0
+1258  brk(NULL)                         = 0xaaaae691a000
+1258  mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffffa2db1000
+1258  faccessat(AT_FDCWD, "/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory)
+1258  openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 4
+1258  newfstatat(4, "", {st_mode=S_IFREG|0644, st_size=7307, ...}, AT_EMPTY_PATH) = 0
+1258  mmap(NULL, 7307, PROT_READ, MAP_PRIVATE, 4, 0) = 0xffffa2daf000
+1258  close(4)                          = 0
+1258  openat(AT_FDCWD, "/lib/aarch64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 4
+1258  read(4, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0000y\2\0\0\0\0\0"..., 832) = 832
+1258  newfstatat(4, "", {st_mode=S_IFREG|0755, st_size=1651408, ...}, AT_EMPTY_PATH) = 0
+1258  mmap(NULL, 1826912, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffffa2bb9000
+1258  mmap(0xffffa2bc0000, 1761376, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 4, 0) = 0xffffa2bc0000
+1258  munmap(0xffffa2bb9000, 28672)     = 0
+1258  munmap(0xffffa2d6f000, 32864)     = 0
+1258  mprotect(0xffffa2d4c000, 65536, PROT_NONE) = 0
+1258  mmap(0xffffa2d5c000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 4, 0x18c000) = 0xffffa2d5c000
+1258  mmap(0xffffa2d62000, 49248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0xffffa2d62000
+1258  close(4)                          = 0
+1258  set_tid_address(0xffffa2db2070)   = 1258
+1258  set_robust_list(0xffffa2db2080, 24) = 0
+1258  rseq(0xffffa2db26c0, 0x20, 0, 0xd428bc00) = 0
+1258  mprotect(0xffffa2d5c000, 16384, PROT_READ) = 0
+1258  mprotect(0xaaaadfe3f000, 4096, PROT_READ) = 0
+1258  mprotect(0xffffa2db6000, 8192, PROT_READ) = 0
+1258  prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+1258  munmap(0xffffa2daf000, 7307)      = 0
+1258  getppid()                         = 1257
+1258  rt_sigprocmask(SIG_BLOCK, [USR1 USR2 CHLD], NULL, 8) = 0
+1258  getpid()                          = 1258
+1258  newfstatat(1, "", {st_mode=S_IFIFO|0600, st_size=0, ...}, AT_EMPTY_PATH) = 0
+1258  getrandom("\x24\x08\x3e\x72\x26\x3d\xbc\x68", 8, GRND_NONBLOCK) = 8
+1258  brk(NULL)                         = 0xaaaae691a000
+1258  brk(0xaaaae693b000)               = 0xaaaae693b000
+1258  openat(AT_FDCWD, "results.txt", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 4
+1258  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=8, ...}, AT_EMPTY_PATH) = 0
+1258  mmap(NULL, 8, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffa2db0000
+1258  munmap(0xffffa2db0000, 8)         = 0
+1258  kill(1257, SIGUSR2 <unfinished ...>
+1257  <... rt_sigtimedwait resumed>{si_signo=SIGUSR2, si_code=SI_USER, si_pid=1258, si_uid=0}, NULL, 8) = 12 (SIGUSR2)
+1258  <... kill resumed>)               = 0
+1257  newfstatat(3, "",  <unfinished ...>
+1258  rt_sigtimedwait([USR1],  <unfinished ...>
+1257  <... newfstatat resumed>{st_mode=S_IFREG|0600, st_size=8, ...}, AT_EMPTY_PATH) = 0
+1257  mmap(NULL, 8, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffb2ab2000
+1257  munmap(0xffffb2ab2000, 8)         = 0
+1257  ftruncate(3, 14)                  = 0
+1257  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=14, ...}, AT_EMPTY_PATH) = 0
+1257  mmap(NULL, 14, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffb2ab2000
+1257  munmap(0xffffb2ab2000, 14)        = 0
+1257  kill(1258, SIGUSR1)               = 0
+1258  <... rt_sigtimedwait resumed>{si_signo=SIGUSR1, si_code=SI_USER, si_pid=1257, si_uid=0}, NULL, 8) = 10 (SIGUSR1)
+1257  rt_sigtimedwait([USR2 CHLD],  <unfinished ...>
+1258  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=14, ...}, AT_EMPTY_PATH) = 0
+1258  mmap(NULL, 14, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffa2db0000
+1258  newfstatat(4, "", {st_mode=S_IFREG|0644, st_size=0, ...}, AT_EMPTY_PATH) = 0
+1258  write(4, "10\n", 3)               = 3
+1258  munmap(0xffffa2db0000, 14)        = 0
+1258  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=14, ...}, AT_EMPTY_PATH) = 0
+1258  mmap(NULL, 14, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffa2db0000
+1258  munmap(0xffffa2db0000, 14)        = 0
+1258  kill(1257, SIGUSR2 <unfinished ...>
+1257  <... rt_sigtimedwait resumed>{si_signo=SIGUSR2, si_code=SI_USER, si_pid=1258, si_uid=0}, NULL, 8) = 12 (SIGUSR2)
+1258  <... kill resumed>)               = 0
+1257  newfstatat(3, "",  <unfinished ...>
+1258  rt_sigtimedwait([USR1],  <unfinished ...>
+1257  <... newfstatat resumed>{st_mode=S_IFREG|0600, st_size=14, ...}, AT_EMPTY_PATH) = 0
+1257  mmap(NULL, 14, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffb2ab2000
+1257  munmap(0xffffb2ab2000, 14)        = 0
+1257  ftruncate(3, 14)                  = 0
+1257  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=14, ...}, AT_EMPTY_PATH) = 0
+1257  mmap(NULL, 14, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffb2ab2000
+1257  munmap(0xffffb2ab2000, 14)        = 0
+1257  kill(1258, SIGUSR1)               = 0
+1258  <... rt_sigtimedwait resumed>{si_signo=SIGUSR1, si_code=SI_USER, si_pid=1257, si_uid=0}, NULL, 8) = 10 (SIGUSR1)
+1257  rt_sigtimedwait([USR2 CHLD],  <unfinished ...>
+1258  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=14, ...}, AT_EMPTY_PATH) = 0
+1258  mmap(NULL, 14, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffa2db0000
+1258  write(2, "\320\224\320\265\320\273\320\265\320\275\320\270\320\265 \320\275\320\260 \320\275\320\276\320\273\321\214\n", 29) = 29
+1258  munmap(0xffffa2db0000, 14)        = 0
+1258  close(4)                          = 0
+1258  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=14, ...}, AT_EMPTY_PATH) = 0
+1258  mmap(NULL, 14, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffa2db0000
+1258  munmap(0xffffa2db0000, 14)        = 0
+1258  kill(1257, SIGUSR2 <unfinished ...>
+1257  <... rt_sigtimedwait resumed>{si_signo=SIGUSR2, si_code=SI_USER, si_pid=1258, si_uid=0}, NULL, 8) = 12 (SIGUSR2)
+1258  <... kill resumed>)               = 0
+1257  newfstatat(3, "",  <unfinished ...>
+1258  close(3 <unfinished ...>
+1257  <... newfstatat resumed>{st_mode=S_IFREG|0600, st_size=14, ...}, AT_EMPTY_PATH) = 0
+1258  <... close resumed>)              = 0
+1257  mmap(NULL, 14, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0 <unfinished ...>
+1258  write(1, "\320\240\320\265\320\261\321\221\320\275\320\276\320\272 PID=1258, \321\200\320\276\320\264\320"..., 51 <unfinished ...>
+1257  <... mmap resumed>)               = 0xffffb2ab2000
+1258  <... write resumed>)              = 51
+1257  munmap(0xffffb2ab2000, 14 <unfinished ...>
+1258  exit_group(2 <unfinished ...>
+1257  <... munmap resumed>)             = 0
+1258  <... exit_group resumed>)         = ?
+1257  wait4(1258,  <unfinished ...>
+1258  +++ exited with 2 +++
+1257  <... wait4 resumed>[{WIFEXITED(s) && WEXITSTATUS(s) == 2}], 0, NULL) = 1258
+1257  close(3)                          = 0
+1257  write(1, "\320\222\320\262\320\265\320\264\320\270\321\202\320\265 \320\270\320\274\321\217 \320\262\321\213\321\205\320\276\320\264"..., 104) = 104
+1257  lseek(0, -5, SEEK_CUR)            = -1 ESPIPE (Illegal seek)
+1257  exit_group(2)                     = ?
+1257  +++ exited with 2 +++

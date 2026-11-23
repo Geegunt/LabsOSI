@@ -1,0 +1,192 @@
+1241  execve("./parent", ["./parent"], 0xfffff3d38db8 /* 3 vars */) = 0
+1241  brk(NULL)                         = 0xaaaae2400000
+1241  mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffffaec3a000
+1241  faccessat(AT_FDCWD, "/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory)
+1241  openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+1241  newfstatat(3, "", {st_mode=S_IFREG|0644, st_size=7307, ...}, AT_EMPTY_PATH) = 0
+1241  mmap(NULL, 7307, PROT_READ, MAP_PRIVATE, 3, 0) = 0xffffaec38000
+1241  close(3)                          = 0
+1241  openat(AT_FDCWD, "/lib/aarch64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+1241  read(3, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0000y\2\0\0\0\0\0"..., 832) = 832
+1241  newfstatat(3, "", {st_mode=S_IFREG|0755, st_size=1651408, ...}, AT_EMPTY_PATH) = 0
+1241  mmap(NULL, 1826912, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffffaea42000
+1241  mmap(0xffffaea50000, 1761376, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0) = 0xffffaea50000
+1241  munmap(0xffffaea42000, 57344)     = 0
+1241  munmap(0xffffaebff000, 4192)      = 0
+1241  mprotect(0xffffaebdc000, 65536, PROT_NONE) = 0
+1241  mmap(0xffffaebec000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x18c000) = 0xffffaebec000
+1241  mmap(0xffffaebf2000, 49248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0xffffaebf2000
+1241  close(3)                          = 0
+1241  set_tid_address(0xffffaec3b070)   = 1241
+1241  set_robust_list(0xffffaec3b080, 24) = 0
+1241  rseq(0xffffaec3b6c0, 0x20, 0, 0xd428bc00) = 0
+1241  mprotect(0xffffaebec000, 16384, PROT_READ) = 0
+1241  mprotect(0xaaaadcf4f000, 4096, PROT_READ) = 0
+1241  mprotect(0xffffaec3f000, 8192, PROT_READ) = 0
+1241  prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+1241  munmap(0xffffaec38000, 7307)      = 0
+1241  rt_sigprocmask(SIG_BLOCK, [USR1 USR2 CHLD], NULL, 8) = 0
+1241  newfstatat(1, "", {st_mode=S_IFIFO|0600, st_size=0, ...}, AT_EMPTY_PATH) = 0
+1241  getrandom("\x4f\xb6\x54\x86\x6b\xef\xc3\x07", 8, GRND_NONBLOCK) = 8
+1241  brk(NULL)                         = 0xaaaae2400000
+1241  brk(0xaaaae2421000)               = 0xaaaae2421000
+1241  newfstatat(0, "", {st_mode=S_IFIFO|0600, st_size=0, ...}, AT_EMPTY_PATH) = 0
+1241  read(0, "results.txt\n100 2 5\n7.5 2.5\n0 2\n", 4096) = 32
+1241  openat(AT_FDCWD, "/tmp/lab4-YbaDf1", O_RDWR|O_CREAT|O_EXCL, 0600) = 3
+1241  unlinkat(AT_FDCWD, "/tmp/lab4-YbaDf1", 0) = 0
+1241  ftruncate(3, 8)                   = 0
+1241  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=8, ...}, AT_EMPTY_PATH) = 0
+1241  mmap(NULL, 8, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffaec39000
+1241  munmap(0xffffaec39000, 8)         = 0
+1241  clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0xffffaec3b070) = 1242
+1242  set_robust_list(0xffffaec3b080, 24 <unfinished ...>
+1241  getpid( <unfinished ...>
+1242  <... set_robust_list resumed>)    = 0
+1241  <... getpid resumed>)             = 1241
+1242  execve("./child", ["child", "3", "results.txt"], 0xffffca665ca8 /* 3 vars */ <unfinished ...>
+1241  rt_sigtimedwait([USR2 CHLD],  <unfinished ...>
+1242  <... execve resumed>)             = 0
+1242  brk(NULL)                         = 0xaaab1f7c5000
+1242  mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffff8ed32000
+1242  faccessat(AT_FDCWD, "/etc/ld.so.preload", R_OK) = -1 ENOENT (No such file or directory)
+1242  openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 4
+1242  newfstatat(4, "", {st_mode=S_IFREG|0644, st_size=7307, ...}, AT_EMPTY_PATH) = 0
+1242  mmap(NULL, 7307, PROT_READ, MAP_PRIVATE, 4, 0) = 0xffff8ed30000
+1242  close(4)                          = 0
+1242  openat(AT_FDCWD, "/lib/aarch64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 4
+1242  read(4, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0\267\0\1\0\0\0000y\2\0\0\0\0\0"..., 832) = 832
+1242  newfstatat(4, "", {st_mode=S_IFREG|0755, st_size=1651408, ...}, AT_EMPTY_PATH) = 0
+1242  mmap(NULL, 1826912, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffff8eb3a000
+1242  mmap(0xffff8eb40000, 1761376, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 4, 0) = 0xffff8eb40000
+1242  munmap(0xffff8eb3a000, 24576)     = 0
+1242  munmap(0xffff8ecef000, 36960)     = 0
+1242  mprotect(0xffff8eccc000, 65536, PROT_NONE) = 0
+1242  mmap(0xffff8ecdc000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 4, 0x18c000) = 0xffff8ecdc000
+1242  mmap(0xffff8ece2000, 49248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0xffff8ece2000
+1242  close(4)                          = 0
+1242  set_tid_address(0xffff8ed33070)   = 1242
+1242  set_robust_list(0xffff8ed33080, 24) = 0
+1242  rseq(0xffff8ed336c0, 0x20, 0, 0xd428bc00) = 0
+1242  mprotect(0xffff8ecdc000, 16384, PROT_READ) = 0
+1242  mprotect(0xaaaae4d9f000, 4096, PROT_READ) = 0
+1242  mprotect(0xffff8ed37000, 8192, PROT_READ) = 0
+1242  prlimit64(0, RLIMIT_STACK, NULL, {rlim_cur=8192*1024, rlim_max=RLIM64_INFINITY}) = 0
+1242  munmap(0xffff8ed30000, 7307)      = 0
+1242  getppid()                         = 1241
+1242  rt_sigprocmask(SIG_BLOCK, [USR1 USR2 CHLD], NULL, 8) = 0
+1242  getpid()                          = 1242
+1242  newfstatat(1, "", {st_mode=S_IFIFO|0600, st_size=0, ...}, AT_EMPTY_PATH) = 0
+1242  getrandom("\x77\xe5\xca\x87\xb2\x40\x05\x1a", 8, GRND_NONBLOCK) = 8
+1242  brk(NULL)                         = 0xaaab1f7c5000
+1242  brk(0xaaab1f7e6000)               = 0xaaab1f7e6000
+1242  openat(AT_FDCWD, "results.txt", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 4
+1242  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=8, ...}, AT_EMPTY_PATH) = 0
+1242  mmap(NULL, 8, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffff8ed31000
+1242  munmap(0xffff8ed31000, 8)         = 0
+1242  kill(1241, SIGUSR2)               = 0
+1241  <... rt_sigtimedwait resumed>{si_signo=SIGUSR2, si_code=SI_USER, si_pid=1242, si_uid=0}, NULL, 8) = 12 (SIGUSR2)
+1242  rt_sigtimedwait([USR1],  <unfinished ...>
+1241  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=8, ...}, AT_EMPTY_PATH) = 0
+1241  mmap(NULL, 8, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffaec39000
+1241  munmap(0xffffaec39000, 8)         = 0
+1241  ftruncate(3, 17)                  = 0
+1241  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=17, ...}, AT_EMPTY_PATH) = 0
+1241  mmap(NULL, 17, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffaec39000
+1241  munmap(0xffffaec39000, 17)        = 0
+1241  kill(1242, SIGUSR1)               = 0
+1242  <... rt_sigtimedwait resumed>{si_signo=SIGUSR1, si_code=SI_USER, si_pid=1241, si_uid=0}, NULL, 8) = 10 (SIGUSR1)
+1241  rt_sigtimedwait([USR2 CHLD],  <unfinished ...>
+1242  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=17, ...}, AT_EMPTY_PATH) = 0
+1242  mmap(NULL, 17, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffff8ed31000
+1242  newfstatat(4, "", {st_mode=S_IFREG|0644, st_size=0, ...}, AT_EMPTY_PATH) = 0
+1242  write(4, "10\n", 3)               = 3
+1242  munmap(0xffff8ed31000, 17)        = 0
+1242  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=17, ...}, AT_EMPTY_PATH) = 0
+1242  mmap(NULL, 17, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffff8ed31000
+1242  munmap(0xffff8ed31000, 17)        = 0
+1242  kill(1241, SIGUSR2 <unfinished ...>
+1241  <... rt_sigtimedwait resumed>{si_signo=SIGUSR2, si_code=SI_USER, si_pid=1242, si_uid=0}, NULL, 8) = 12 (SIGUSR2)
+1242  <... kill resumed>)               = 0
+1241  newfstatat(3, "",  <unfinished ...>
+1242  rt_sigtimedwait([USR1],  <unfinished ...>
+1241  <... newfstatat resumed>{st_mode=S_IFREG|0600, st_size=17, ...}, AT_EMPTY_PATH) = 0
+1241  mmap(NULL, 17, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffaec39000
+1241  munmap(0xffffaec39000, 17)        = 0
+1241  ftruncate(3, 17)                  = 0
+1241  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=17, ...}, AT_EMPTY_PATH) = 0
+1241  mmap(NULL, 17, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffaec39000
+1241  munmap(0xffffaec39000, 17)        = 0
+1241  kill(1242, SIGUSR1)               = 0
+1242  <... rt_sigtimedwait resumed>{si_signo=SIGUSR1, si_code=SI_USER, si_pid=1241, si_uid=0}, NULL, 8) = 10 (SIGUSR1)
+1241  rt_sigtimedwait([USR2 CHLD],  <unfinished ...>
+1242  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=17, ...}, AT_EMPTY_PATH) = 0
+1242  mmap(NULL, 17, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffff8ed31000
+1242  write(4, "3\n", 2)                = 2
+1242  munmap(0xffff8ed31000, 17)        = 0
+1242  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=17, ...}, AT_EMPTY_PATH) = 0
+1242  mmap(NULL, 17, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffff8ed31000
+1242  munmap(0xffff8ed31000, 17)        = 0
+1242  kill(1241, SIGUSR2 <unfinished ...>
+1241  <... rt_sigtimedwait resumed>{si_signo=SIGUSR2, si_code=SI_USER, si_pid=1242, si_uid=0}, NULL, 8) = 12 (SIGUSR2)
+1242  <... kill resumed>)               = 0
+1241  newfstatat(3, "",  <unfinished ...>
+1242  rt_sigtimedwait([USR1],  <unfinished ...>
+1241  <... newfstatat resumed>{st_mode=S_IFREG|0600, st_size=17, ...}, AT_EMPTY_PATH) = 0
+1241  mmap(NULL, 17, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffaec39000
+1241  munmap(0xffffaec39000, 17)        = 0
+1241  ftruncate(3, 13)                  = 0
+1241  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=13, ...}, AT_EMPTY_PATH) = 0
+1241  mmap(NULL, 13, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffaec39000
+1241  munmap(0xffffaec39000, 13)        = 0
+1241  kill(1242, SIGUSR1)               = 0
+1242  <... rt_sigtimedwait resumed>{si_signo=SIGUSR1, si_code=SI_USER, si_pid=1241, si_uid=0}, NULL, 8) = 10 (SIGUSR1)
+1241  rt_sigtimedwait([USR2 CHLD],  <unfinished ...>
+1242  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=13, ...}, AT_EMPTY_PATH) = 0
+1242  mmap(NULL, 13, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffff8ed31000
+1242  write(4, "0\n", 2)                = 2
+1242  munmap(0xffff8ed31000, 13)        = 0
+1242  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=13, ...}, AT_EMPTY_PATH) = 0
+1242  mmap(NULL, 13, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffff8ed31000
+1242  munmap(0xffff8ed31000, 13)        = 0
+1242  kill(1241, SIGUSR2 <unfinished ...>
+1241  <... rt_sigtimedwait resumed>{si_signo=SIGUSR2, si_code=SI_USER, si_pid=1242, si_uid=0}, NULL, 8) = 12 (SIGUSR2)
+1242  <... kill resumed>)               = 0
+1242  rt_sigtimedwait([USR1],  <unfinished ...>
+1241  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=13, ...}, AT_EMPTY_PATH) = 0
+1241  mmap(NULL, 13, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffaec39000
+1241  munmap(0xffffaec39000, 13)        = 0
+1241  read(0, "", 4096)                 = 0
+1241  ftruncate(3, 9)                   = 0
+1241  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=9, ...}, AT_EMPTY_PATH) = 0
+1241  mmap(NULL, 9, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffaec39000
+1241  munmap(0xffffaec39000, 9)         = 0
+1241  kill(1242, SIGUSR1)               = 0
+1242  <... rt_sigtimedwait resumed>{si_signo=SIGUSR1, si_code=SI_USER, si_pid=1241, si_uid=0}, NULL, 8) = 10 (SIGUSR1)
+1241  rt_sigtimedwait([USR2 CHLD],  <unfinished ...>
+1242  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=9, ...}, AT_EMPTY_PATH) = 0
+1242  mmap(NULL, 9, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffff8ed31000
+1242  munmap(0xffff8ed31000, 9)         = 0
+1242  close(4)                          = 0
+1242  newfstatat(3, "", {st_mode=S_IFREG|0600, st_size=9, ...}, AT_EMPTY_PATH) = 0
+1242  mmap(NULL, 9, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffff8ed31000
+1242  munmap(0xffff8ed31000, 9)         = 0
+1242  kill(1241, SIGUSR2)               = 0
+1241  <... rt_sigtimedwait resumed>{si_signo=SIGUSR2, si_code=SI_USER, si_pid=1242, si_uid=0}, NULL, 8) = 12 (SIGUSR2)
+1242  close(3 <unfinished ...>
+1241  newfstatat(3, "",  <unfinished ...>
+1242  <... close resumed>)              = 0
+1241  <... newfstatat resumed>{st_mode=S_IFREG|0600, st_size=9, ...}, AT_EMPTY_PATH) = 0
+1242  write(1, "\320\240\320\265\320\261\321\221\320\275\320\276\320\272 PID=1242, \321\200\320\276\320\264\320"..., 51 <unfinished ...>
+1241  mmap(NULL, 9, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0 <unfinished ...>
+1242  <... write resumed>)              = 51
+1241  <... mmap resumed>)               = 0xffffaec39000
+1242  exit_group(0 <unfinished ...>
+1241  munmap(0xffffaec39000, 9 <unfinished ...>
+1242  <... exit_group resumed>)         = ?
+1241  <... munmap resumed>)             = 0
+1242  +++ exited with 0 +++
+1241  wait4(1242, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 1242
+1241  close(3)                          = 0
+1241  write(1, "\320\222\320\262\320\265\320\264\320\270\321\202\320\265 \320\270\320\274\321\217 \320\262\321\213\321\205\320\276\320\264"..., 104) = 104
+1241  exit_group(0)                     = ?
+1241  +++ exited with 0 +++

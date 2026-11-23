@@ -1,0 +1,6 @@
+/src/parent
+/src/child
+/report/tmp/
+/report/*.aux
+/report/*.log
+/report/*.out
