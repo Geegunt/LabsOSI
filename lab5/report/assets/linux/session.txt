@@ -1,0 +1,21 @@
+gcc -D_POSIX_C_SOURCE=200809L -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -fPIC -shared first.c -o libfirst.so -lm
+gcc -D_POSIX_C_SOURCE=200809L -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -fPIC -shared second.c -o libsecond.so -lm
+gcc -D_POSIX_C_SOURCE=200809L -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror program1.c commands.c -L. -lfirst -Wl,-rpath,'$ORIGIN' -o program1 -lm
+gcc -D_POSIX_C_SOURCE=200809L -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror program2.c commands.c -o program2 -ldl -lm
+Результат: 1.99999976
+Результат: 4
+Результат: 3.14158273
+Результат: 4
+Выбрана реализация 2
+Результат: 2.66666675
+Результат: 1.99999988
+Выбрана реализация 1
+Результат: 3.14158273
+	linux-vdso.so.1 (0x0000ffff9f559000)
+	libfirst.so => /workspace/lab5/src/./libfirst.so (0x0000ffff9f4b0000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffff9f300000)
+	libm.so.6 => /lib/aarch64-linux-gnu/libm.so.6 (0x0000ffff9f250000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ffff9f510000)
+	linux-vdso.so.1 (0x0000ffffa0cbe000)
+	libc.so.6 => /lib/aarch64-linux-gnu/libc.so.6 (0x0000ffffa0a90000)
+	/lib/ld-linux-aarch64.so.1 (0x0000ffffa0c70000)
