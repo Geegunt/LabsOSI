@@ -1,0 +1,6 @@
+/src/controller
+/src/worker
+/report/*.aux
+/report/*.log
+/report/*.toc
+/report/tmp/

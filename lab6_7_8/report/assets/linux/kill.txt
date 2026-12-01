@@ -1,0 +1,38 @@
+Управляющий PID=7
+> create 10 -1
+Узел id=10 PID=10, родитель ОС PID=7
+Ok: 10
+> create 20 10
+Узел id=20 PID=13, родитель ОС PID=7
+Ok: 13
+> create 30 20
+Узел id=30 PID=16, родитель ОС PID=7
+Ok: 16
+> create 40 -1
+Узел id=40 PID=19, родитель ОС PID=7
+Ok: 19
+> exec 10 Alive 1
+Ok:10
+> exec 40 Alive 2
+Ok:40
+> SIGSTOP узла20, отправка exec20 и exec40 без ожидания
+Ok:40: 2
+Error:20: Node is unavailable
+> kill -9 13
+> exec 10 Alive
+Ok:10: 1
+> exec 40 Alive
+Ok:40: 2
+> pingall
+Ok: 20;30
+> remove 40
+Ok
+> create 40 -1
+Узел id=40 PID=34, родитель ОС PID=7
+Ok: 34
+> exec 40 Alive
+Ok:40: 'Alive' not found
+  PID  PPID STAT COMMAND
+    1     0 Ss   bash
+   37     1 R    ps
+Проверено: живые предки и другая цепочка работают; асинхронный ответ пришёл до тайм-аута; после EOF нет worker и IPC-файлов.
