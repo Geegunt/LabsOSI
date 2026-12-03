@@ -1,0 +1,75 @@
+sh profile.sh
+grep -nF ERROR input.txt  (код 0)
+2:ERROR disk
+4:ERROR io
+grep -nF WARN input.txt  (код 1)
+grep -nF ERROR no-such-file.log  (код 2)
+grep: no-such-file.log: No such file or directory
+      3 brk
+      7 close
+      1 execve
+      1 exit_group
+      1 faccessat
+      1 getrandom
+      1 lseek
+     11 mmap
+      6 mprotect
+      6 munmap
+      6 newfstatat
+      5 openat
+      1 prlimit64
+      6 read
+      1 rseq
+      2 rt_sigaction
+      1 set_robust_list
+      1 set_tid_address
+      1 sigaltstack
+      1 write
+sh course.sh
+make[1]: Entering directory '/workspace/Lab2/src'
+gcc -D_POSIX_C_SOURCE=200809L -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror parent.c ipc.c -o parent
+gcc -D_POSIX_C_SOURCE=200809L -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror child.c ipc.c -o child
+make[1]: Leaving directory '/workspace/Lab2/src'
+make[1]: Entering directory '/workspace/lab3/src'
+gcc -D_GNU_SOURCE -I. -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror main.c parallel.c timsort.c -o lab3 -pthread
+make[1]: Leaving directory '/workspace/lab3/src'
+make[1]: Entering directory '/workspace/lab4/src'
+cc -D_POSIX_C_SOURCE=200809L -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror parent.c ipc.c -o parent
+cc -D_POSIX_C_SOURCE=200809L -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror child.c ipc.c -o child
+make[1]: Leaving directory '/workspace/lab4/src'
+make[1]: Entering directory '/workspace/lab5/src'
+gcc -D_POSIX_C_SOURCE=200809L -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -fPIC -shared first.c -o libfirst.so -lm
+gcc -D_POSIX_C_SOURCE=200809L -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -fPIC -shared second.c -o libsecond.so -lm
+gcc -D_POSIX_C_SOURCE=200809L -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror program1.c commands.c -L. -lfirst -Wl,-rpath,'$ORIGIN' -o program1 -lm
+gcc -D_POSIX_C_SOURCE=200809L -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror program2.c commands.c -o program2 -ldl -lm
+make[1]: Leaving directory '/workspace/lab5/src'
+make[1]: Entering directory '/workspace/lab6_7_8/src'
+gcc -D_POSIX_C_SOURCE=200809L -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror controller.c ipc.c -o controller -lzmq
+gcc -D_POSIX_C_SOURCE=200809L -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror worker.c ipc.c -o worker -lzmq
+make[1]: Leaving directory '/workspace/lab6_7_8/src'
+Ребёнок PID=130, родитель PID=129
+Введите имя выходного файла:
+Родитель PID=129, ребёнок PID=130
+10
+Процесс PID=138, главный поток TID=138
+Поток PID=138 TID=138: элементы [0, 4)
+Поток PID=138 TID=139: элементы [4, 8)
+Результат:
+1 2 3 4 5 6 7 8
+Время: 0.000509291 с
+Ребёнок PID=147, родитель PID=146
+Введите имя выходного файла:
+Родитель PID=146, ребёнок PID=147
+10
+Результат: 4
+Результат: 4
+Выбрана реализация 2
+Результат: 2.66666675
+Управляющий PID=169
+Узел id=10 PID=172, родитель ОС PID=169
+Ok: 172
+Узел id=20 PID=175, родитель ОС PID=169
+Ok: 175
+Ok:20
+Ok:20: 7
+Ok: -1

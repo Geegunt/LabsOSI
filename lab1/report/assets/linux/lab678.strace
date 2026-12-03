@@ -1,0 +1,222 @@
+169   execve("./controller", ["./controller"], 0xffffdaf13c18 /* 10 vars */) = 0
+169   clone(child_stack=0xffff93efe7e0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[170], tls=0xffff93eff660, child_tidptr=0xffff93efeff0) = 170
+169   clone(child_stack=0xffff936ee7e0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[171], tls=0xffff936ef660, child_tidptr=0xffff936eeff0) = 171
+169   unlinkat(AT_FDCWD, "/tmp/labsosi-169--1.sock", 0) = -1 ENOENT (No such file or directory)
+169   socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+169   bind(9, {sa_family=AF_UNIX, sun_path="/tmp/labsosi-169--1.sock"}, 26) = 0
+169   clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0xffff949d80f0) = 172
+171   socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0 <unfinished ...>
+172   execve("./worker", ["worker", "10", "169", "ipc:///tmp/labsosi-169--1.sock"], 0xffffcdc22a28 /* 10 vars */ <unfinished ...>
+171   <... socket resumed>)             = 11
+172   <... execve resumed>)             = 0
+171   connect(11, {sa_family=AF_UNIX, sun_path="/tmp/labsosi-169-10.sock"}, 26) = -1 ENOENT (No such file or directory)
+172   clone(child_stack=0xffffb565e7e0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[173], tls=0xffffb565f660, child_tidptr=0xffffb565eff0) = 173
+172   clone(child_stack=0xffffb4e4e7e0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[174], tls=0xffffb4e4f660, child_tidptr=0xffffb4e4eff0) = 174
+172   unlinkat(AT_FDCWD, "/tmp/labsosi-169-10.sock", 0) = -1 ENOENT (No such file or directory)
+172   socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+172   bind(9, {sa_family=AF_UNIX, sun_path="/tmp/labsosi-169-10.sock"}, 26) = 0
+174   socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 11
+174   connect(11, {sa_family=AF_UNIX, sun_path="/tmp/labsosi-169--1.sock"}, 26) = 0
+171   accept4(9, NULL, NULL, SOCK_CLOEXEC) = 11
+174   recvfrom(11, 0xffffb0001908, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+174   sendto(11, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+171   recvfrom(11, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+171   recvfrom(11, 0xffff8c001962, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+171   sendto(11, "\377\0\0\0\0\0\0\0\1\177\3", 11, 0, NULL, 0) = 11
+174   recvfrom(11, "\377\0\0\0\0\0\0\0\1\177\3", 12, 0, NULL, NULL) = 11
+174   recvfrom(11, 0xffffb0001913, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+174   sendto(11, "\3\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 54, 0, NULL, 0) = 54
+171   recvfrom(11, "\3\1", 2, 0, NULL, NULL) = 2
+171   recvfrom(11, "NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 52, 0, NULL, NULL) = 52
+171   recvfrom(11, 0xffff8c0041d8, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+171   sendto(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, 0) = 53
+174   recvfrom(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, NULL) = 53
+171   sendto(11, "\4\32\5READY\vSocket-Type\0\0\0\4PULL", 28, 0, NULL, 0 <unfinished ...>
+174   recvfrom(11,  <unfinished ...>
+171   <... sendto resumed>)             = 28
+174   <... recvfrom resumed>"\4\32\5READY\vSocket-Type\0\0\0\4PULL", 8192, 0, NULL, NULL) = 28
+174   sendto(11, "\4\32\5READY\vSocket-Type\0\0\0\4PUSH\0\25\6\0\0\0\0\0\0\0\n\0\0\0\254\0\0\0\0\0\0\0\0", 51, 0, NULL, 0) = 51
+171   recvfrom(11, "\4\32\5READY\vSocket-Type\0\0\0\4PUSH\0\25\6\0\0\0\0\0\0\0\n\0\0\0\254\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 51
+169   wait4(-1, NULL, WNOHANG, NULL)    = 0
+169   wait4(-1, NULL, WNOHANG, NULL)    = 0
+169   wait4(-1, NULL, WNOHANG, NULL)    = 0
+171   socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 12
+169   wait4(-1, NULL, WNOHANG, NULL)    = 0
+171   connect(12, {sa_family=AF_UNIX, sun_path="/tmp/labsosi-169-10.sock"}, 26) = 0
+174   accept4(9, NULL, NULL, SOCK_CLOEXEC) = 12
+174   recvfrom(12, 0xffffb0008e58, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+171   recvfrom(12, 0xffff8c011dd8, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+174   sendto(12, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+171   sendto(12, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+174   recvfrom(12, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+171   recvfrom(12, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+174   recvfrom(12, 0xffffb0008e62, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+171   recvfrom(12, 0xffff8c011de2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+174   sendto(12, "\3", 1, 0, NULL, 0)   = 1
+171   sendto(12, "\3", 1, 0, NULL, 0)   = 1
+174   recvfrom(12,  <unfinished ...>
+171   recvfrom(12,  <unfinished ...>
+174   <... recvfrom resumed>"\3", 2, 0, NULL, NULL) = 1
+171   <... recvfrom resumed>"\3", 2, 0, NULL, NULL) = 1
+174   recvfrom(12,  <unfinished ...>
+171   recvfrom(12,  <unfinished ...>
+174   <... recvfrom resumed>0xffffb0008e63, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+171   <... recvfrom resumed>0xffff8c011de3, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+174   sendto(12, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, 0 <unfinished ...>
+171   sendto(12, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, 0 <unfinished ...>
+174   <... sendto resumed>)             = 53
+171   <... sendto resumed>)             = 53
+174   recvfrom(12,  <unfinished ...>
+171   recvfrom(12,  <unfinished ...>
+174   <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, NULL) = 53
+171   <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, NULL) = 53
+174   recvfrom(12,  <unfinished ...>
+171   recvfrom(12,  <unfinished ...>
+174   <... recvfrom resumed>0xffffb000b508, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+171   <... recvfrom resumed>0xffff8c013ee8, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+174   sendto(12, "\4\32\5READY\vSocket-Type\0\0\0\4PULL", 28, 0, NULL, 0 <unfinished ...>
+171   sendto(12, "\4\32\5READY\vSocket-Type\0\0\0\4PUSH", 28, 0, NULL, 0 <unfinished ...>
+174   <... sendto resumed>)             = 28
+171   <... sendto resumed>)             = 28
+174   recvfrom(12,  <unfinished ...>
+171   recvfrom(12,  <unfinished ...>
+174   <... recvfrom resumed>"\4\32\5READY\vSocket-Type\0\0\0\4PUSH", 8192, 0, NULL, NULL) = 28
+171   <... recvfrom resumed>"\4\32\5READY\vSocket-Type\0\0\0\4PULL", 8192, 0, NULL, NULL) = 28
+171   sendto(12, "\0\25\1\0\0\0\1\0\0\0\n\0\0\0\0\0\0\0\0\0\0\0\0", 23, 0, NULL, 0) = 23
+174   recvfrom(12, "\0\25\1\0\0\0\1\0\0\0\n\0\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 23
+174   sendto(11, "\0\25\6\0\0\0\1\0\0\0\n\0\0\0\0\0\0\0\0\0\0\0\0", 23, 0, NULL, 0) = 23
+171   recvfrom(11, "\0\25\6\0\0\0\1\0\0\0\n\0\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 23
+169   clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0xffff949d80f0) = 175
+175   execve("./worker", ["worker", "20", "169", "ipc:///tmp/labsosi-169-10.sock"], 0xffffcdc22a28 /* 10 vars */) = 0
+175   clone(child_stack=0xffff879ce7e0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[176], tls=0xffff879cf660, child_tidptr=0xffff879ceff0) = 176
+175   clone(child_stack=0xffff871be7e0, flags=CLONE_VM|CLONE_FS|CLONE_FILES|CLONE_SIGHAND|CLONE_THREAD|CLONE_SYSVSEM|CLONE_SETTLS|CLONE_PARENT_SETTID|CLONE_CHILD_CLEARTID, parent_tid=[177], tls=0xffff871bf660, child_tidptr=0xffff871beff0) = 177
+175   unlinkat(AT_FDCWD, "/tmp/labsosi-169-20.sock", 0) = -1 ENOENT (No such file or directory)
+175   socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 9
+175   bind(9, {sa_family=AF_UNIX, sun_path="/tmp/labsosi-169-20.sock"}, 26) = 0
+177   socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 11
+177   connect(11, {sa_family=AF_UNIX, sun_path="/tmp/labsosi-169-10.sock"}, 26) = 0
+174   accept4(9, NULL, NULL, SOCK_CLOEXEC) = 13
+177   recvfrom(11, 0xffff80001908, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+177   sendto(11, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+174   recvfrom(13, "\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+174   recvfrom(13, 0xffffb00190f2, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+174   sendto(13, "\377\0\0\0\0\0\0\0\1\177\3", 11, 0, NULL, 0) = 11
+177   recvfrom(11, "\377\0\0\0\0\0\0\0\1\177\3", 12, 0, NULL, NULL) = 11
+177   recvfrom(11, 0xffff80001913, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+177   sendto(11, "\3\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 54, 0, NULL, 0) = 54
+174   recvfrom(13, "\3\1", 2, 0, NULL, NULL) = 2
+174   recvfrom(13, "NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 52, 0, NULL, NULL) = 52
+174   recvfrom(13, 0xffffb001bd78, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+174   sendto(13, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, 0) = 53
+177   recvfrom(11, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, NULL) = 53
+174   sendto(13, "\4\32\5READY\vSocket-Type\0\0\0\4PULL", 28, 0, NULL, 0) = 28
+177   recvfrom(11, "\4\32\5READY\vSocket-Type\0\0\0\4PULL", 8192, 0, NULL, NULL) = 28
+177   sendto(11, "\4\32\5READY\vSocket-Type\0\0\0\4PUSH\0\25\6\0\0\0\0\0\0\0\24\0\0\0\257\0\0\0\0\0\0\0\0", 51, 0, NULL, 0) = 51
+174   recvfrom(13, "\4\32\5READY\vSocket-Type\0\0\0\4PUSH\0\25\6\0\0\0\0\0\0\0\24\0\0\0\257\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 51
+174   sendto(11, "\0\25\6\0\0\0\0\0\0\0\24\0\0\0\257\0\0\0\0\0\0\0\0", 23, 0, NULL, 0) = 23
+171   recvfrom(11, "\0\25\6\0\0\0\0\0\0\0\24\0\0\0\257\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 23
+171   sendto(12, "\0003\4\0\0\0\2\0\0\0\n\0\0\0\0\0\0\0\0\0\0\0ipc:///tmp/labsosi-169-20.sock\0", 53, 0, NULL, 0) = 53
+174   recvfrom(12, "\0003\4\0\0\0\2\0\0\0\n\0\0\0\0\0\0\0\0\0\0\0ipc:///tmp/labsosi-169-20.sock\0", 8192, 0, NULL, NULL) = 53
+174   socket(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0) = 15
+174   connect(15, {sa_family=AF_UNIX, sun_path="/tmp/labsosi-169-20.sock"}, 26) = 0
+177   accept4(9, NULL, NULL, SOCK_CLOEXEC) = 12
+174   sendto(11, "\0\25\6\0\0\0\2\0\0\0\n\0\0\0\0\0\0\0\0\0\0\0\0", 23, 0, NULL, 0) = 23
+171   recvfrom(11, "\0\25\6\0\0\0\2\0\0\0\n\0\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 23
+174   recvfrom(15, 0xffffb0029f18, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+177   recvfrom(12, 0xffff80008e58, 12, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+174   sendto(15, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0 <unfinished ...>
+169   wait4(-1,  <unfinished ...>
+174   <... sendto resumed>)             = 10
+169   <... wait4 resumed>NULL, WNOHANG, NULL) = 0
+177   sendto(12, "\377\0\0\0\0\0\0\0\1\177", 10, 0, NULL, 0) = 10
+174   recvfrom(15,  <unfinished ...>
+177   recvfrom(12,  <unfinished ...>
+174   <... recvfrom resumed>"\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+177   <... recvfrom resumed>"\377\0\0\0\0\0\0\0\1\177", 12, 0, NULL, NULL) = 10
+177   recvfrom(12,  <unfinished ...>
+174   recvfrom(15,  <unfinished ...>
+177   <... recvfrom resumed>0xffff80008e62, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+177   sendto(12, "\3", 1, 0, NULL, 0 <unfinished ...>
+174   <... recvfrom resumed>0xffffb0029f22, 2, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+177   <... sendto resumed>)             = 1
+174   sendto(15, "\3", 1, 0, NULL, 0)   = 1
+177   recvfrom(12, "\3", 2, 0, NULL, NULL) = 1
+174   recvfrom(15, "\3", 2, 0, NULL, NULL) = 1
+177   recvfrom(12, 0xffff80008e63, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+174   recvfrom(15, 0xffffb0029f23, 53, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+177   sendto(12, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, 0) = 53
+174   sendto(15, "\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, 0) = 53
+169   wait4(-1, NULL, WNOHANG, NULL)    = 0
+177   recvfrom(12,  <unfinished ...>
+174   recvfrom(15,  <unfinished ...>
+177   <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, NULL) = 53
+174   <... recvfrom resumed>"\1NULL\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 53, 0, NULL, NULL) = 53
+177   recvfrom(12, 0xffff8000b508, 8192, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+177   sendto(12, "\4\32\5READY\vSocket-Type\0\0\0\4PULL", 28, 0, NULL, 0 <unfinished ...>
+174   recvfrom(15,  <unfinished ...>
+177   <... sendto resumed>)             = 28
+171   sendto(12, "\0\26\2\0\0\0\3\0\0\0\24\0\0\0\7\0\0\0\1\0\0\0X\0", 24, 0, NULL, 0 <unfinished ...>
+174   <... recvfrom resumed>"\4\32\5READY\vSocket-Type\0\0\0\4PULL", 8192, 0, NULL, NULL) = 28
+171   <... sendto resumed>)             = 24
+174   sendto(15, "\4\32\5READY\vSocket-Type\0\0\0\4PUSH", 28, 0, NULL, 0) = 28
+177   recvfrom(12,  <unfinished ...>
+174   recvfrom(12,  <unfinished ...>
+177   <... recvfrom resumed>"\4\32\5READY\vSocket-Type\0\0\0\4PUSH", 8192, 0, NULL, NULL) = 28
+174   <... recvfrom resumed>"\0\26\2\0\0\0\3\0\0\0\24\0\0\0\7\0\0\0\1\0\0\0X\0", 8192, 0, NULL, NULL) = 24
+169   wait4(-1, NULL, WNOHANG, NULL)    = 0
+171   sendto(12, "\0\26\2\0\0\0\4\0\0\0\24\0\0\0\0\0\0\0\0\0\0\0X\0", 24, 0, NULL, 0) = 24
+174   recvfrom(12, "\0\26\2\0\0\0\4\0\0\0\24\0\0\0\0\0\0\0\0\0\0\0X\0", 8192, 0, NULL, NULL) = 24
+174   sendto(15, "\0\26\2\0\0\0\3\0\0\0\24\0\0\0\7\0\0\0\1\0\0\0X\0\0\26\2\0\0\0\4\0\0\0\24\0\0\0\0\0\0\0\0\0\0\0X\0", 48, 0, NULL, 0) = 48
+177   recvfrom(12, "\0\26\2\0\0\0\3\0\0\0\24\0\0\0\7\0\0\0\1\0\0\0X\0\0\26\2\0\0\0\4\0\0\0\24\0\0\0\0\0\0\0\0\0\0\0X\0", 8192, 0, NULL, NULL) = 48
+171   sendto(12, "\0\25\1\0\0\0\5\0\0\0\n\0\0\0\0\0\0\0\0\0\0\0\0", 23, 0, NULL, 0) = 23
+174   recvfrom(12, "\0\25\1\0\0\0\5\0\0\0\n\0\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 23
+177   sendto(11, "\0\25\6\0\0\0\3\0\0\0\24\0\0\0\0\0\0\0\1\0\0\0\0\0\26\6\0\0\0\4\0\0\0\24\0\0\0\7\0\0\0\0\0\0\0X\0", 47, 0, NULL, 0) = 47
+174   recvfrom(13, "\0\25\6\0\0\0\3\0\0\0\24\0\0\0\0\0\0\0\1\0\0\0\0\0\26\6\0\0\0\4\0\0\0\24\0\0\0\7\0\0\0\0\0\0\0X\0", 8192, 0, NULL, NULL) = 47
+174   sendto(11, "\0\25\6\0\0\0\5\0\0\0\n\0\0\0\0\0\0\0\0\0\0\0\0\0\25\6\0\0\0\3\0\0\0\24\0\0\0\0\0\0\0\1\0\0\0\0", 46, 0, NULL, 0) = 46
+171   recvfrom(11, "\0\25\6\0\0\0\5\0\0\0\n\0\0\0\0\0\0\0\0\0\0\0\0\0\25\6\0\0\0\3\0\0\0\24\0\0\0\0\0\0\0\1\0\0\0\0", 8192, 0, NULL, NULL) = 46
+174   sendto(11, "\0\26\6\0\0\0\4\0\0\0\24\0\0\0\7\0\0\0\0\0\0\0X\0", 24, 0, NULL, 0) = 24
+171   recvfrom(11, "\0\26\6\0\0\0\4\0\0\0\24\0\0\0\7\0\0\0\0\0\0\0X\0", 8192, 0, NULL, NULL) = 24
+169   wait4(-1, NULL, WNOHANG, NULL)    = 0
+169   wait4(-1,  <unfinished ...>
+171   sendto(12, "\0\25\1\0\0\0\6\0\0\0\24\0\0\0\0\0\0\0\0\0\0\0\0", 23, 0, NULL, 0 <unfinished ...>
+169   <... wait4 resumed>NULL, WNOHANG, NULL) = 0
+171   <... sendto resumed>)             = 23
+174   recvfrom(12, "\0\25\1\0\0\0\6\0\0\0\24\0\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 23
+174   sendto(15, "\0\25\1\0\0\0\6\0\0\0\24\0\0\0\0\0\0\0\0\0\0\0\0", 23, 0, NULL, 0) = 23
+177   recvfrom(12, "\0\25\1\0\0\0\6\0\0\0\24\0\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 23
+177   sendto(11, "\0\25\6\0\0\0\6\0\0\0\24\0\0\0\0\0\0\0\0\0\0\0\0", 23, 0, NULL, 0) = 23
+174   recvfrom(13, "\0\25\6\0\0\0\6\0\0\0\24\0\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 23
+174   sendto(11, "\0\25\6\0\0\0\6\0\0\0\24\0\0\0\0\0\0\0\0\0\0\0\0", 23, 0, NULL, 0) = 23
+171   recvfrom(11, "\0\25\6\0\0\0\6\0\0\0\24\0\0\0\0\0\0\0\0\0\0\0\0", 8192, 0, NULL, NULL) = 23
+169   wait4(-1, NULL, WNOHANG, NULL)    = 0
+169   wait4(-1, NULL, WNOHANG, NULL)    = 0
+169   kill(172, SIGTERM)                = 0
+169   kill(175, SIGTERM <unfinished ...>
+172   --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=169, si_uid=0} ---
+169   <... kill resumed>)               = 0
+175   --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=169, si_uid=0} ---
+169   wait4(-1,  <unfinished ...>
+174   +++ killed by SIGTERM +++
+173   +++ killed by SIGTERM +++
+176   +++ killed by SIGTERM +++
+172   +++ killed by SIGTERM +++
+169   <... wait4 resumed>NULL, 0, NULL) = 172
+171   recvfrom(12,  <unfinished ...>
+169   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=172, si_uid=0, si_status=SIGTERM, si_utime=0, si_stime=0} ---
+177   +++ killed by SIGTERM +++
+175   +++ killed by SIGTERM +++
+171   <... recvfrom resumed>"", 8192, 0, NULL, NULL) = 0
+169   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_KILLED, si_pid=175, si_uid=0, si_status=SIGTERM, si_utime=0, si_stime=0} ---
+169   wait4(-1, NULL, 0, NULL)          = 175
+169   wait4(-1, NULL, 0, NULL)          = -1 ECHILD (No child processes)
+169   unlinkat(AT_FDCWD, "/tmp/labsosi-169-10.sock", 0 <unfinished ...>
+171   recvfrom(11, "", 8192, 0, NULL, NULL) = 0
+169   <... unlinkat resumed>)           = 0
+169   unlinkat(AT_FDCWD, "/tmp/labsosi-169-20.sock", 0) = 0
+170   exit(0)                           = ?
+170   +++ exited with 0 +++
+171   exit(0)                           = ?
+171   +++ exited with 0 +++
+169   unlinkat(AT_FDCWD, "/tmp/labsosi-169--1.sock", 0) = 0
+169   exit_group(0)                     = ?
+169   +++ exited with 0 +++

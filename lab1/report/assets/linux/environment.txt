@@ -1,0 +1,7 @@
+Linux aarch64
+PRETTY_NAME="Debian GNU/Linux 12 (bookworm)"
+grep (GNU grep) 3.8
+strace -- version 6.1
+200000 100000
+536870912
+64

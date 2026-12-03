@@ -1,0 +1,4 @@
+INFO start
+ERROR disk
+INFO stop
+ERROR io

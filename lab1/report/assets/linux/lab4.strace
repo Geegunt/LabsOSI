@@ -1,0 +1,85 @@
+146   execve("./parent", ["./parent"], 0xffffc5dc54b8 /* 10 vars */) = 0
+146   mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffffb5e3a000
+146   openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3
+146   mmap(NULL, 9771, PROT_READ, MAP_PRIVATE, 3, 0) = 0xffffb5e37000
+146   openat(AT_FDCWD, "/lib/aarch64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 3
+146   mmap(NULL, 1826912, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffffb5c42000
+146   mmap(0xffffb5c50000, 1761376, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0) = 0xffffb5c50000
+146   munmap(0xffffb5c42000, 57344)     = 0
+146   munmap(0xffffb5dff000, 4192)      = 0
+146   mmap(0xffffb5dec000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 3, 0x18c000) = 0xffffb5dec000
+146   mmap(0xffffb5df2000, 49248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0xffffb5df2000
+146   munmap(0xffffb5e37000, 9771)      = 0
+146   rt_sigprocmask(SIG_BLOCK, [USR1 USR2 CHLD], NULL, 8) = 0
+146   openat(AT_FDCWD, "/tmp/lab4-8YGt8a", O_RDWR|O_CREAT|O_EXCL, 0600) = 3
+146   unlinkat(AT_FDCWD, "/tmp/lab4-8YGt8a", 0) = 0
+146   ftruncate(3, 8)                   = 0
+146   mmap(NULL, 8, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffb5e39000
+146   munmap(0xffffb5e39000, 8)         = 0
+146   clone(child_stack=NULL, flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, child_tidptr=0xffffb5e3b070) = 147
+146   rt_sigtimedwait([USR2 CHLD],  <unfinished ...>
+147   execve("./child", ["child", "3", "/workspace/lab1/src/out/result4.txt"], 0xffffd7e54888 /* 10 vars */) = 0
+147   mmap(NULL, 8192, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffff8f3d8000
+147   openat(AT_FDCWD, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 4
+147   mmap(NULL, 9771, PROT_READ, MAP_PRIVATE, 4, 0) = 0xffff8f3d5000
+147   openat(AT_FDCWD, "/lib/aarch64-linux-gnu/libc.so.6", O_RDONLY|O_CLOEXEC) = 4
+147   mmap(NULL, 1826912, PROT_NONE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0) = 0xffff8f1e0000
+147   mmap(0xffff8f1e0000, 1761376, PROT_READ|PROT_EXEC, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 4, 0) = 0xffff8f1e0000
+147   munmap(0xffff8f38f000, 61536)     = 0
+147   mmap(0xffff8f37c000, 24576, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_DENYWRITE, 4, 0x18c000) = 0xffff8f37c000
+147   mmap(0xffff8f382000, 49248, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0) = 0xffff8f382000
+147   munmap(0xffff8f3d5000, 9771)      = 0
+147   rt_sigprocmask(SIG_BLOCK, [USR1 USR2 CHLD], NULL, 8) = 0
+147   openat(AT_FDCWD, "/workspace/lab1/src/out/result4.txt", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 4
+147   mmap(NULL, 8, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffff8f3d7000
+147   munmap(0xffff8f3d7000, 8)         = 0
+147   kill(146, SIGUSR2 <unfinished ...>
+146   <... rt_sigtimedwait resumed>{si_signo=SIGUSR2, si_code=SI_USER, si_pid=147, si_uid=0}, NULL, 8) = 12 (SIGUSR2)
+147   <... kill resumed>)               = 0
+147   rt_sigtimedwait([USR1],  <unfinished ...>
+146   mmap(NULL, 8, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffb5e39000
+146   munmap(0xffffb5e39000, 8)         = 0
+146   ftruncate(3, 17)                  = 0
+146   mmap(NULL, 17, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffb5e39000
+146   munmap(0xffffb5e39000, 17)        = 0
+146   kill(147, SIGUSR1)                = 0
+147   <... rt_sigtimedwait resumed>{si_signo=SIGUSR1, si_code=SI_USER, si_pid=146, si_uid=0}, NULL, 8) = 10 (SIGUSR1)
+146   rt_sigtimedwait([USR2 CHLD],  <unfinished ...>
+147   mmap(NULL, 17, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffff8f3d7000
+147   write(4, "10\n", 3)               = 3
+147   munmap(0xffff8f3d7000, 17)        = 0
+147   mmap(NULL, 17, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffff8f3d7000
+147   munmap(0xffff8f3d7000, 17)        = 0
+147   kill(146, SIGUSR2 <unfinished ...>
+146   <... rt_sigtimedwait resumed>{si_signo=SIGUSR2, si_code=SI_USER, si_pid=147, si_uid=0}, NULL, 8) = 12 (SIGUSR2)
+147   <... kill resumed>)               = 0
+147   rt_sigtimedwait([USR1],  <unfinished ...>
+146   mmap(NULL, 17, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffb5e39000
+146   munmap(0xffffb5e39000, 17)        = 0
+146   ftruncate(3, 9)                   = 0
+146   mmap(NULL, 9, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffffb5e39000
+146   munmap(0xffffb5e39000, 9)         = 0
+146   kill(147, SIGUSR1)                = 0
+147   <... rt_sigtimedwait resumed>{si_signo=SIGUSR1, si_code=SI_USER, si_pid=146, si_uid=0}, NULL, 8) = 10 (SIGUSR1)
+146   rt_sigtimedwait([USR2 CHLD],  <unfinished ...>
+147   mmap(NULL, 9, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffff8f3d7000
+147   munmap(0xffff8f3d7000, 9)         = 0
+147   mmap(NULL, 9, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0) = 0xffff8f3d7000
+147   munmap(0xffff8f3d7000, 9)         = 0
+147   kill(146, SIGUSR2 <unfinished ...>
+146   <... rt_sigtimedwait resumed>{si_signo=SIGUSR2, si_code=SI_USER, si_pid=147, si_uid=0}, NULL, 8) = 12 (SIGUSR2)
+147   <... kill resumed>)               = 0
+146   mmap(NULL, 9, PROT_READ|PROT_WRITE, MAP_SHARED, 3, 0 <unfinished ...>
+147   write(1, "\320\240\320\265\320\261\321\221\320\275\320\276\320\272 PID=147, \321\200\320\276\320\264\320\270\321\202\320\265\320\273\321\214 PID=146\n", 49 <unfinished ...>
+146   <... mmap resumed>)               = 0xffffb5e39000
+147   <... write resumed>)              = 49
+146   munmap(0xffffb5e39000, 9 <unfinished ...>
+147   exit_group(0 <unfinished ...>
+146   <... munmap resumed>)             = 0
+147   <... exit_group resumed>)         = ?
+146   wait4(147,  <unfinished ...>
+147   +++ exited with 0 +++
+146   <... wait4 resumed>[{WIFEXITED(s) && WEXITSTATUS(s) == 0}], 0, NULL) = 147
+146   write(1, "\320\222\320\262\320\265\320\264\320\270\321\202\320\265 \320\270\320\274\321\217 \320\262\321\213\321\205\320\276\320\264\320\275\320\276\320\263\320\276 \321\204\320\260\320\271\320\273\320\260:\n\320\240\320\276\320\264\320\270\321\202\320\265\320\273\321\214 PID=146, \321\200\320\265\320\261\321\221\320\275\320\276\320\272 PI"..., 102) = 102
+146   exit_group(0)                     = ?
+146   +++ exited with 0 +++
